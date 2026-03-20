@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>AI Predict — InfraLens</title>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+body{overflow:auto;}
+.wrap{max-width:1100px;margin:0 auto;padding:120px 40px 80px;position:relative;z-index:1;}
+.page-label{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.page-label::before{content:'//';opacity:0.4;}
+.page-title{font-size:42px;font-weight:800;letter-spacing:-1.5px;margin-bottom:6px;}
+.page-sub{font-size:14px;color:var(--muted2);margin-bottom:48px;}
+.predict-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);}
+.input-panel{padding:32px;background:var(--bg2);}
+.result-panel{padding:32px;background:var(--bg2);min-height:500px;display:flex;flex-direction:column;}
+.panel-title{font-size:16px;font-weight:700;margin-bottom:6px;letter-spacing:-0.3px;}
+.panel-sub{font-family:var(--mono);font-size:11px;color:var(--muted2);margin-bottom:28px;letter-spacing:0.5px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;}
+.form-label-val{color:var(--text);font-weight:700;}
+input[type=range]{width:100%;accent-color:var(--lime);height:4px;cursor:pointer;}
+.btn-run{width:100%;padding:14px;font-size:15px;font-weight:700;color:#07080f;background:var(--lime);border:none;cursor:pointer;font-family:var(--font);transition:all 0.2s;margin-top:8px;box-shadow:0 0 25px rgba(179,247,63,0.2);}
+.btn-run:hover{background:var(--lime2);box-shadow:0 0 40px rgba(179,247,63,0.4);}
+.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);text-align:center;gap:12px;}
+.empty-icon{font-size:48px;opacity:0.3;}
+.empty-title{font-size:15px;font-weight:600;color:var(--text);}
+.empty-sub{font-family:var(--mono);font-size:12px;color:var(--muted);}
+.result-score{text-align:center;padding:28px;border:1px solid;margin-bottom:20px;}
+.result-num{font-family:var(--mono);font-size:60px;font-weight:700;line-height:1;margin-bottom:8px;}
+.result-sev{font-size:15px;font-weight:700;margin-bottom:6px;font-family:var(--mono);letter-spacing:1px;}
+.result-risk{font-family:var(--mono);font-size:12px;color:var(--muted2);}
+.sec-lbl{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.sec-lbl::before{content:'//';opacity:0.3;}
+.meter{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.m-icon{font-size:14px;width:20px;}
+.m-lbl{font-size:12px;color:var(--muted2);width:65px;font-family:var(--mono);font-size:11px;}
+.m-track{flex:1;height:6px;background:rgba(255,255,255,0.04);}
+.m-fill{height:100%;transition:width 0.8s ease;}
+.m-val{font-family:var(--mono);font-size:11px;width:36px;text-align:right;}
+.rec{display:flex;gap:10px;padding:10px 12px;background:var(--bg3);border:1px solid var(--border);margin-bottom:8px;transition:border 0.2s;}
+.rec:hover{border-color:var(--border2);}
+.rec-tag{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 8px;flex-shrink:0;align-self:flex-start;margin-top:2px;}
+.rec-title{font-size:12px;font-weight:600;margin-bottom:3px;}
+.rec-desc{font-size:11px;color:var(--muted2);}
+.rec-cost{font-family:var(--mono);font-size:10px;color:var(--lime);margin-top:3px;}
+.risk-track{height:8px;background:rgba(255,255,255,0.04);margin-bottom:6px;}
+.risk-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));transition:width 1s ease;}
+</style>
+</head>
+<body>
+<div class="ticker"><div class="ticker-inner"><span class="ticker-item"><span class="ticker-dot"></span>AI INFRASTRUCTURE PREDICTOR</span><span class="ticker-item"><span class="ticker-dot"></span>ML-POWERED SCORING ENGINE</span><span class="ticker-item"><span class="ticker-dot"></span>6-MONTH RISK ANALYSIS</span><span class="ticker-item"><span class="ticker-dot"></span>AI INFRASTRUCTURE PREDICTOR</span><span class="ticker-item"><span class="ticker-dot"></span>ML-POWERED SCORING ENGINE</span><span class="ticker-item"><span class="ticker-dot"></span>6-MONTH RISK ANALYSIS</span></div></div>
+<nav>
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🛰</div><div><div class="nav-logo-name">InfraLens</div><div class="nav-logo-tag">Infrastructure Intelligence</div></div></a>
+  <div class="nav-links"><a href="index.html" class="nav-link">Home</a><a href="dashboard.html" class="nav-link">Dashboard</a><a href="analytics.html" class="nav-link">Analytics</a><a href="predict.html" class="nav-link active">AI Predict</a><a href="about.html" class="nav-link">About</a><a href="contact.html" class="nav-link">Contact</a></div>
+  <div class="nav-actions"><a href="login.html" class="btn-outline">Log In</a><a href="signup.html" class="btn-fill">Get Started →</a></div>
+</nav>
+
+<div class="wrap">
+  <div class="page-label">AI Predict</div>
+  <div class="page-title">🤖 Infrastructure Predictor</div>
+  <div class="page-sub">Enter any district's data — our ML model scores it instantly and recommends interventions</div>
+
+  <div class="predict-grid">
+    <div class="input-panel">
+      <div class="panel-title">Enter District Data</div>
+      <div class="panel-sub">// drag sliders to set coverage %</div>
+      <div class="form-group">
+        <div class="form-label">🛣 ROAD CONNECTIVITY<span class="form-label-val" id="roadVal">25%</span></div>
+        <input type="range" min="0" max="100" value="25" id="road" oninput="upd('road',this.value)"/>
+      </div>
+      <div class="form-group">
+        <div class="form-label">⚡ ELECTRIFICATION<span class="form-label-val" id="powerVal">35%</span></div>
+        <input type="range" min="0" max="100" value="35" id="power" oninput="upd('power',this.value)"/>
+      </div>
+      <div class="form-group">
+        <div class="form-label">💧 WATER ACCESS<span class="form-label-val" id="waterVal">20%</span></div>
+        <input type="range" min="0" max="100" value="20" id="water" oninput="upd('water',this.value)"/>
+      </div>
+      <div class="form-group">
+        <div class="form-label">📶 TELECOM COVERAGE<span class="form-label-val" id="telecomVal">18%</span></div>
+        <input type="range" min="0" max="100" value="18" id="telecom" oninput="upd('telecom',this.value)"/>
+      </div>
+      <button class="btn-run" onclick="runPredict()">🤖 RUN AI PREDICTION →</button>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🤖</div>
+        <div class="empty-title">Awaiting Input</div>
+        <div class="empty-sub">Set sliders and click RUN AI PREDICTION</div>
+      </div>
+      <div id="predResult" style="display:none;flex:1;display:none;flex-direction:column;gap:16px;"></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div><a href="index.html" class="footer-logo"><div class="footer-logo-icon">🛰</div><span class="footer-logo-name">InfraLens</span></a><p class="footer-desc">Connecting India's infrastructure data dots in one intelligent platform.</p></div>
+    <div><div class="footer-col-title">Platform</div><a href="dashboard.html" class="footer-link">Map Dashboard</a><a href="analytics.html" class="footer-link">Analytics</a><a href="predict.html" class="footer-link">AI Predict</a></div>
+    <div><div class="footer-col-title">Company</div><a href="about.html" class="footer-link">About</a><a href="contact.html" class="footer-link">Contact</a></div>
+    <div><div class="footer-col-title">Data Sources</div><a href="#" class="footer-link">data.gov.in</a><a href="#" class="footer-link">PMGSY</a><a href="#" class="footer-link">Jal Jeevan Mission</a></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 INFRALENS · IIT PATNA</span><span class="footer-copy">BUILT FOR INDIA'S RURAL FUTURE</span></div>
+</footer>
+
+<script>
+const LC={road:'#3d7eff',power:'#ffb340',water:'#00e5a0',telecom:'#a855f7'};
+const LI={road:'🛣',power:'⚡',water:'💧',telecom:'📶'};
+const SC={road:'PMGSY Phase III',power:'PM-KUSUM Solar',water:'Jal Jeevan Mission',telecom:'BharatNet OFC'};
+const CO={road:'₹8–15 Cr/km',power:'₹3–6 Cr/village',water:'₹1.5–4 Cr/village',telecom:'₹0.8–2 Cr/tower'};
+
+function upd(k,v){document.getElementById(k+'Val').textContent=v+'%';}
+function sc(s){return s<40?'#ff4560':s<70?'#ffb340':'#b3f73f';}
+function sl(s){return s<40?'CRITICAL GAP':s<70?'MODERATE GAP':'GOOD COVERAGE';}
+
+function runPredict(){
+  const road=+document.getElementById('road').value;
+  const power=+document.getElementById('power').value;
+  const water=+document.getElementById('water').value;
+  const telecom=+document.getElementById('telecom').value;
+  const score=Math.round(road*0.30+power*0.25+water*0.25+telecom*0.20);
+  const risk=Math.min(95,Math.round((100-score)*0.65));
+  const c=sc(score);const s=sl(score);
+  const layers=[{k:'road',v:road},{k:'power',v:power},{k:'water',v:water},{k:'telecom',v:telecom}];
+  const sorted=[...layers].sort((a,b)=>a.v-b.v);
+  const meters=layers.map(l=>`<div class="meter"><div class="m-icon">${LI[l.k]}</div><div class="m-lbl">${l.k.toUpperCase()}</div><div class="m-track"><div class="m-fill" style="width:${l.v}%;background:${LC[l.k]}"></div></div><div class="m-val" style="color:${LC[l.k]}">${l.v}%</div></div>`).join('');
+  const recs=sorted.slice(0,3).map((l,i)=>{
+    const pb=['rgba(255,69,96,0.15)','rgba(255,179,64,0.15)','rgba(61,126,255,0.15)'][i];
+    const pt=['#ff4560','#ffb340','#3d7eff'][i];
+    return `<div class="rec"><span class="rec-tag" style="background:${pb};color:${pt}">P${i+1}</span><div><div class="rec-title">${LI[l.k]} ${l.k.charAt(0).toUpperCase()+l.k.slice(1)} — ${l.v}% covered</div><div class="rec-desc">${SC[l.k]}</div><div class="rec-cost">${CO[l.k]}</div></div></div>`;
+  }).join('');
+  const invest=Math.round(sorted.reduce((s,l)=>s+Math.max(0,70-l.v)*50,0));
+
+  document.getElementById('emptyState').style.display='none';
+const pr = document.getElementById('predResult');
+pr.style.display = 'flex';
+
+// Store current prediction data for map
+window.currentPrediction = { road, power, water, telecom, score, risk, c, s };
+
+pr.innerHTML = `
+  <div class="result-score" style="border-color:${c}33;background:${c}08">
+    <div class="result-num" style="color:${c}">${score}</div>
+    <div class="result-sev" style="color:${c}">${s}</div>
+    <div class="result-risk">6-MONTH RISK: <b style="color:${risk>65?'#ff4560':risk>40?'#ffb340':'#b3f73f'}">${risk}%</b></div>
+  </div>
+
+  <div class="sec-lbl">Coverage Breakdown</div>
+  ${meters}
+
+  <div class="sec-lbl">6-Month Deterioration Risk</div>
+  <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted2);margin-bottom:6px">
+    <span>RISK LEVEL</span>
+    <span style="color:${risk>65?'#ff4560':risk>40?'#ffb340':'#b3f73f'};font-weight:700">${risk}%</span>
+  </div>
+  <div class="risk-track"><div class="risk-fill" style="width:${risk}%"></div></div>
+
+  <div class="sec-lbl">Top Interventions</div>
+  ${recs}
+
+  <div style="text-align:center;padding:16px;border:1px solid rgba(179,247,63,0.2);background:rgba(179,247,63,0.04);margin-bottom:16px">
+    <div style="font-family:var(--mono);font-size:24px;font-weight:700;color:var(--lime);margin-bottom:4px">₹${invest} Cr</div>
+    <div style="font-size:12px;color:var(--muted2)">Estimated to reach 70% coverage</div>
+  </div>
+
+  <!-- ADD TO MAP SECTION -->
+  <div style="border:1px solid rgba(179,247,63,0.3);padding:16px;background:rgba(179,247,63,0.04)">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--lime);margin-bottom:12px;letter-spacing:1px">// ADD TO MAP</div>
+    <div style="margin-bottom:10px">
+      <input id="districtName" placeholder="District Name (e.g. Sitamarhi)"
+        style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(179,247,63,0.2);
+        padding:10px 12px;font-size:13px;font-family:'Space Grotesk',sans-serif;
+        color:#f0f2ff;outline:none;border-radius:4px;margin-bottom:8px;"/>
+    </div>
+    <div style="margin-bottom:10px">
+      <input id="stateName" placeholder="State Name (e.g. Bihar)"
+        style="width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(179,247,63,0.2);
+        padding:10px 12px;font-size:13px;font-family:'Space Grotesk',sans-serif;
+        color:#f0f2ff;outline:none;border-radius:4px;"/>
+    </div>
+    <button onclick="addToMap()" style="
+      width:100%;padding:12px;font-size:14px;font-weight:700;
+      color:#07080f;background:#b3f73f;border:none;cursor:pointer;
+      font-family:'Space Grotesk',sans-serif;border-radius:4px;
+      transition:all 0.2s;box-shadow:0 0 20px rgba(179,247,63,0.3);">
+      🗺 ADD TO MAP →
+    </button>
+    <div id="addSuccess" style="display:none;margin-top:10px;padding:10px;
+      background:rgba(179,247,63,0.08);border:1px solid rgba(179,247,63,0.2);
+      font-family:var(--mono);font-size:11px;color:var(--lime);text-align:center;">
+      ✅ ADDED TO MAP — GO TO DASHBOARD TO SEE IT!
+    </div>
+  </div>
+`};
+// Show user in navbar
+function loadUser() {
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+  const navActions = document.querySelector('.nav-actions');
+  if (!navActions) return;
+
+  if (user) {
+    navActions.innerHTML = `
+      <div onclick="window.location.href='profile.html'" style="
+        display:flex;align-items:center;gap:10px;
+        cursor:pointer;padding:6px 14px;
+        border:1px solid rgba(179,247,63,0.2);
+        border-radius:8px;
+        background:rgba(179,247,63,0.05);
+        transition:all 0.2s;
+      ">
+        <div style="
+          width:30px;height:30px;border-radius:50%;
+          background:linear-gradient(135deg,#b3f73f,#3d7eff);
+          display:flex;align-items:center;justify-content:center;
+          font-size:13px;font-weight:700;color:#07080f;
+        ">${user.avatar}</div>
+        <span style="font-size:13px;font-weight:600;color:#b3f73f">${user.name}</span>
+      </div>
+      <button onclick="logout()" style="
+        padding:8px 16px;border-radius:8px;font-size:12px;
+        font-weight:600;color:#ff4560;
+        border:1px solid rgba(255,69,96,0.2);
+        background:rgba(255,69,96,0.05);
+        cursor:pointer;font-family:'Space Grotesk',sans-serif;
+      ">Logout</button>
+    `;
+  }
+}
+
+function logout() {
+  localStorage.removeItem('user');
+  window.location.href = 'index.html';
+}
+
+loadUser();
+function addToMap() {
+  const name  = document.getElementById('districtName').value.trim();
+  const state = document.getElementById('stateName').value.trim();
+
+  if (!name) { alert('Enter district name!'); return; }
+  if (!state) { alert('Enter state name!'); return; }
+
+  const road    = parseInt(document.getElementById('road').value);
+  const power   = parseInt(document.getElementById('power').value);
+  const water   = parseInt(document.getElementById('water').value);
+  const telecom = parseInt(document.getElementById('telecom').value);
+  const score   = Math.round(road*0.30 + power*0.25 + water*0.25 + telecom*0.20);
+
+  const existing = JSON.parse(localStorage.getItem('customDistricts') || '[]');
+
+  const newDistrict = {
+    id:       9000 + Date.now(),
+    name:     name,
+    state:    state,
+    lat:      20.5 + (Math.random() * 8),
+    lng:      78.0 + (Math.random() * 12),
+    road:     road,
+    power:    power,
+    water:    water,
+    telecom:  telecom,
+    score:    score,
+    severity: score<40?'critical':score<70?'moderate':'good',
+    pop:      500000,
+    custom:   true
+  };
+
+  existing.push(newDistrict);
+  localStorage.setItem('customDistricts', JSON.stringify(existing));
+
+  // Confirm saved
+  console.log('✅ Saved:', newDistrict);
+  console.log('✅ All custom:', JSON.parse(localStorage.getItem('customDistricts')));
+
+  document.getElementById('addSuccess').style.display = 'block';
+  document.getElementById('districtName').value = '';
+  document.getElementById('stateName').value = '';
+}
+</script>
+<script>
+function loadUser() {
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+  const navActions = document.querySelector('.nav-actions');
+  if (!navActions || !user) return;
+  navActions.innerHTML = `
+    <div onclick="window.location.href='profile.html'" style="
+      display:flex;align-items:center;gap:10px;cursor:pointer;
+      padding:6px 14px;border:1px solid rgba(179,247,63,0.2);
+      border-radius:8px;background:rgba(179,247,63,0.05);">
+      ${user.picture ?
+        `<img src="${user.picture}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;"/>` :
+        `<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b3f73f,#3d7eff);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#07080f;">${user.avatar}</div>`
+      }
+      <span style="font-size:13px;font-weight:600;color:#b3f73f">${user.name}</span>
+    </div>
+    <button onclick="logout()" style="
+      padding:8px 16px;border-radius:8px;font-size:12px;
+      font-weight:600;color:#ff4560;
+      border:1px solid rgba(255,69,96,0.2);
+      background:rgba(255,69,96,0.05);
+      cursor:pointer;font-family:'Space Grotesk',sans-serif;">
+      Logout
+    </button>
+  `;
+}
+
+function logout() {
+  localStorage.removeItem('user');
+  window.location.href = 'index.html';
+}
+
+loadUser();
+</script>
+</body>
+</html>
