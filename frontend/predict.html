@@ -76,43 +76,88 @@ input[type=range]{width:100%;accent-color:var(--lime);height:4px;cursor:pointer;
 
   <div class="predict-grid">
     <div class="input-panel">
-      <div class="panel-title">Enter District Data</div>
-      <div class="panel-sub">// drag sliders to set coverage %</div>
-      <div class="form-group">
-        <div class="form-label">🛣 ROAD CONNECTIVITY<span class="form-label-val" id="roadVal">25%</span></div>
-        <input type="range" min="0" max="100" value="25" id="road" oninput="upd('road',this.value)"/>
-      </div>
-      <div class="form-group">
-        <div class="form-label">⚡ ELECTRIFICATION<span class="form-label-val" id="powerVal">35%</span></div>
-        <input type="range" min="0" max="100" value="35" id="power" oninput="upd('power',this.value)"/>
-      </div>
-      <div class="form-group">
-        <div class="form-label">💧 WATER ACCESS<span class="form-label-val" id="waterVal">20%</span></div>
-        <input type="range" min="0" max="100" value="20" id="water" oninput="upd('water',this.value)"/>
-      </div>
-      <div class="form-group">
-        <div class="form-label">📶 TELECOM COVERAGE<span class="form-label-val" id="telecomVal">18%</span></div>
-        <input type="range" min="0" max="100" value="18" id="telecom" oninput="upd('telecom',this.value)"/>
-      </div>
-      <button class="btn-run" onclick="runPredict()" style="display:flex;align-items:center;justify-content:center;gap:10px;">
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="3"/>
-    <circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/>
-    <circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/>
-    <line x1="6" y1="6" x2="10" y2="10"/>
-    <line x1="18" y1="6" x2="14" y2="10"/>
-    <line x1="6" y1="18" x2="10" y2="14"/>
-    <line x1="18" y1="18" x2="14" y2="14"/>
-  </svg>
-  RUN AI PREDICTION →
-</button>
+  <div class="panel-title">Enter District Data</div>
+  <div class="panel-sub">// drag sliders to set coverage %</div>
+
+  <div class="form-group">
+    <div class="form-label">
+      <span style="display:flex;align-items:center;gap:7px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb784" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17h3l1-4h10l1 4h3"/>
+          <path d="M9 13V7l3-3 3 3v6"/>
+          <line x1="3" y1="21" x2="21" y2="21"/>
+          <path d="M9 21v-4h6v4"/>
+        </svg>
+        ROAD CONNECTIVITY
+      </span>
+      <span class="form-label-val" id="roadVal">25%</span>
     </div>
+    <input type="range" min="0" max="100" value="25" id="road" oninput="upd('road',this.value)"/>
+  </div>
+
+  <div class="form-group">
+    <div class="form-label">
+      <span style="display:flex;align-items:center;gap:7px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb784" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+        ELECTRIFICATION
+      </span>
+      <span class="form-label-val" id="powerVal">35%</span>
+    </div>
+    <input type="range" min="0" max="100" value="35" id="power" oninput="upd('power',this.value)"/>
+  </div>
+
+  <div class="form-group">
+    <div class="form-label">
+      <span style="display:flex;align-items:center;gap:7px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb784" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2c0 0-7 7.5-7 12a7 7 0 0 0 14 0c0-4.5-7-12-7-12z"/>
+        </svg>
+        WATER ACCESS
+      </span>
+      <span class="form-label-val" id="waterVal">20%</span>
+    </div>
+    <input type="range" min="0" max="100" value="20" id="water" oninput="upd('water',this.value)"/>
+  </div>
+
+  <div class="form-group">
+    <div class="form-label">
+      <span style="display:flex;align-items:center;gap:7px;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#aeb784" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1.5 8.5a13 13 0 0 1 21 0"/>
+          <path d="M5 12a9 9 0 0 1 14 0"/>
+          <path d="M8.5 15.5a5 5 0 0 1 7 0"/>
+          <circle cx="12" cy="19" r="1" fill="#aeb784"/>
+        </svg>
+        TELECOM COVERAGE
+      </span>
+      <span class="form-label-val" id="telecomVal">18%</span>
+    </div>
+    <input type="range" min="0" max="100" value="18" id="telecom" oninput="upd('telecom',this.value)"/>
+  </div>
+
+  <button class="btn-run" onclick="runPredict()" style="display:flex;align-items:center;justify-content:center;gap:10px;">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1e200a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/>
+      <circle cx="4" cy="6" r="2"/>
+      <circle cx="20" cy="6" r="2"/>
+      <circle cx="4" cy="18" r="2"/>
+      <circle cx="20" cy="18" r="2"/>
+      <line x1="6" y1="6" x2="10" y2="10"/>
+      <line x1="18" y1="6" x2="14" y2="10"/>
+      <line x1="6" y1="18" x2="10" y2="14"/>
+      <line x1="18" y1="18" x2="14" y2="14"/>
+    </svg>
+    RUN AI PREDICTION →
+  </button>
+</div>
 
     <div class="result-panel" id="resultPanel">
       <div class="empty-state" id="emptyState">
         <div class="empty-icon">
   <div style="width:64px;height:64px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:16px;">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#aeb784" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
       <circle cx="12" cy="12" r="3"/>
       <circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/>
       <circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/>
