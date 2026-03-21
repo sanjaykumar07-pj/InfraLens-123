@@ -4,29 +4,47 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>InfraLens — Connect the Dots</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-<script src="districts_data.js"></script>
 <style>
-:root{--bg:#07080f;--bg2:#0d0f1a;--bg3:#111420;--lime:#b3f73f;--lime2:#90cc30;--blue:#3d7eff;--cyan:#00cfff;--red:#ff4560;--amber:#ffb340;--green:#00e5a0;--purple:#a855f7;--text:#f0f2ff;--muted:#4a5070;--muted2:#7880a0;--border:rgba(179,247,63,0.1);--border2:rgba(179,247,63,0.2);--font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;}
-*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
-body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 20% 30%,rgba(179,247,63,0.04) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 80% 70%,rgba(61,126,255,0.05) 0%,transparent 60%);}
+:root{
+  --bg:#07080f;
+  --bg2:#0d0f1a;
+  --bg3:#111420;
+  --lime:#b3f73f;
+  --lime2:#90cc30;
+  --blue:#3d7eff;
+  --cyan:#00cfff;
+  --red:#ff4560;
+  --amber:#ffb340;
+  --green:#00e5a0;
+  --purple:#a855f7;
+  --text:#f0f2ff;
+  --muted:#4a5070;
+  --muted2:#7880a0;
+  --border:rgba(179,247,63,0.1);
+  --border2:rgba(179,247,63,0.2);
+  --font:'Space Grotesk',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;} 
 
-/* CURSOR */
-#cursor-dot{width:8px;height:8px;background:#b3f73f;border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s;box-shadow:0 0 10px #b3f73f,0 0 20px #b3f73f;}
-#cursor-ring{width:32px;height:32px;border:1px solid rgba(179,247,63,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:left 0.1s,top 0.1s,width 0.2s,height 0.2s;}
-#particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997;}
+/* BG */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 30%,rgba(179,247,63,0.04) 0%,transparent 60%),
+  radial-gradient(ellipse 50% 40% at 80% 70%,rgba(61,126,255,0.05) 0%,transparent 60%);}
 
 /* TICKER */
 .ticker{background:var(--lime);height:36px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:1001;}
-.ticker-inner{display:flex;white-space:nowrap;animation:ticker 28s linear infinite;}
+.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:ticker 20s linear infinite;}
 .ticker-item{display:flex;align-items:center;gap:10px;padding:0 24px;font-family:var(--mono);font-size:11px;font-weight:700;color:#07080f;letter-spacing:1px;text-transform:uppercase;}
 .ticker-dot{width:4px;height:4px;border-radius:50%;background:#07080f;opacity:0.5;}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
 /* NAV */
-nav{position:fixed;top:36px;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(7,8,15,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+nav{position:fixed;top:36px;left:0;right:0;z-index:1000;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(7,8,15,0.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
 .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
-.nav-logo-icon{width:38px;height:38px;border:1.5px solid var(--lime);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(179,247,63,0.05);animation:logopulse 3s ease infinite;}
+.nav-logo-icon{width:38px;height:38px;border:1.5px solid var(--lime);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(179,247,63,0.05);box-shadow:0 0 20px rgba(179,247,63,0.2);animation:logopulse 3s ease infinite;}
 @keyframes logopulse{0%,100%{box-shadow:0 0 15px rgba(179,247,63,0.2);}50%{box-shadow:0 0 35px rgba(179,247,63,0.5);}}
 .nav-logo-name{font-size:20px;font-weight:800;color:var(--lime);letter-spacing:-0.5px;}
 .nav-logo-tag{font-family:var(--mono);font-size:9px;color:var(--muted2);letter-spacing:2px;text-transform:uppercase;}
@@ -34,54 +52,62 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:1000;height:64px;display:flex
 .nav-link{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted2);text-decoration:none;transition:all 0.2s;}
 .nav-link:hover,.nav-link.active{color:var(--lime);background:rgba(179,247,63,0.06);}
 .nav-actions{display:flex;gap:10px;align-items:center;}
-.btn-outline{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;color:var(--lime);border:1px solid var(--border2);background:none;text-decoration:none;transition:all 0.2s;}
+.btn-outline{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;color:var(--lime);border:1px solid var(--border2);background:none;cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.2s;}
 .btn-outline:hover{background:rgba(179,247,63,0.08);}
-.btn-fill{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:700;color:#07080f;background:var(--lime);text-decoration:none;transition:all 0.2s;box-shadow:0 0 20px rgba(179,247,63,0.3);}
-.btn-fill:hover{background:var(--lime2);}
+.btn-fill{padding:8px 20px;border-radius:8px;font-size:13px;font-weight:700;color:#07080f;background:var(--lime);border:none;cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.2s;box-shadow:0 0 20px rgba(179,247,63,0.3);}
+.btn-fill:hover{background:var(--lime2);box-shadow:0 0 35px rgba(179,247,63,0.5);}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:160px 40px 80px;text-align:center;position:relative;z-index:1;overflow:hidden;}
-#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;}
-.hero-inner{position:relative;z-index:2;}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:160px 40px 100px;text-align:center;position:relative;z-index:1;}
+
+/* CORNER BRACKETS */
+.bracket-box{position:relative;display:inline-block;}
+.bracket-box::before,.bracket-box::after{content:'';position:absolute;width:20px;height:20px;border-color:var(--lime);border-style:solid;opacity:0.6;}
+.bracket-box::before{top:-8px;left:-8px;border-width:2px 0 0 2px;}
+.bracket-box::after{top:-8px;right:-8px;border-width:2px 2px 0 0;}
+.bracket-box-b::before,.bracket-box-b::after{content:'';position:absolute;width:20px;height:20px;border-color:var(--lime);border-style:solid;opacity:0.6;}
+.bracket-box-b::before{bottom:-8px;left:-8px;border-width:0 0 2px 2px;}
+.bracket-box-b::after{bottom:-8px;right:-8px;border-width:0 2px 2px 0;}
+
 .hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:4px;background:rgba(179,247,63,0.06);border:1px solid var(--border2);font-family:var(--mono);font-size:11px;color:var(--lime);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px;}
 .hero-tag-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:blink 1.4s infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+
 .hero-title{font-size:clamp(52px,8vw,96px);font-weight:800;line-height:0.95;letter-spacing:-3px;margin-bottom:28px;}
 .hero-title .t1{display:block;color:var(--text);}
 .hero-title .t2{display:block;color:var(--lime);text-shadow:0 0 60px rgba(179,247,63,0.3);}
 .hero-title .t3{display:block;color:var(--muted2);font-size:0.55em;letter-spacing:-1px;font-weight:600;margin-top:8px;}
-.hero-sub{font-size:17px;color:var(--muted2);line-height:1.7;max-width:580px;margin:0 auto 44px;}
+
+.hero-sub{font-size:17px;color:var(--muted2);line-height:1.7;max-width:580px;margin:0 auto 44px;font-weight:400;}
 .hero-sub b{color:var(--text);font-weight:600;}
-.hero-cta{display:flex;gap:14px;justify-content:center;margin-bottom:52px;flex-wrap:wrap;}
-.btn-hero-primary{padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;color:#07080f;background:var(--lime);text-decoration:none;transition:all 0.25s;box-shadow:0 0 40px rgba(179,247,63,0.35);display:inline-flex;align-items:center;gap:8px;}
-.btn-hero-primary:hover{background:var(--lime2);transform:translateY(-2px);}
-.btn-hero-ghost{padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;color:var(--text);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);text-decoration:none;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;}
+
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-bottom:72px;flex-wrap:wrap;}
+.btn-hero-primary{padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;color:#07080f;background:var(--lime);border:none;cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.25s;box-shadow:0 0 40px rgba(179,247,63,0.35);display:inline-flex;align-items:center;gap:8px;}
+.btn-hero-primary:hover{background:var(--lime2);box-shadow:0 0 60px rgba(179,247,63,0.55);transform:translateY(-2px);}
+.btn-hero-ghost{padding:14px 36px;border-radius:8px;font-size:15px;font-weight:700;color:var(--text);background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);cursor:pointer;font-family:var(--font);text-decoration:none;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;}
 .btn-hero-ghost:hover{border-color:var(--border2);background:rgba(179,247,63,0.05);}
 
 /* STATS */
-.hero-stats{display:flex;border:1px solid var(--border);overflow:hidden;max-width:720px;width:100%;margin:0 auto;}
+.hero-stats{display:flex;border:1px solid var(--border);border-radius:0px;overflow:hidden;max-width:680px;width:100%;}
 .h-stat{flex:1;padding:20px 24px;border-right:1px solid var(--border);text-align:center;}
 .h-stat:last-child{border-right:none;}
 .h-stat-val{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1;margin-bottom:6px;}
 .h-stat-lbl{font-size:11px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;}
 
-/* LIVE DISTRICTS STRIP */
-.live-strip{position:relative;z-index:1;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0;overflow:hidden;}
-.live-strip-inner{display:flex;gap:0;white-space:nowrap;animation:ticker 35s linear infinite;}
-.dist-chip{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-right:1px solid var(--border);flex-shrink:0;}
-.dist-chip-score{font-family:var(--mono);font-size:13px;font-weight:700;}
-.dist-chip-name{font-size:12px;color:var(--muted2);}
-.dist-chip-state{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.5px;}
+/* INDICATOR ROW */
+.indicators{display:flex;gap:8px;justify-content:center;margin-top:24px;flex-wrap:wrap;}
+.indicator{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted2);letter-spacing:0.5px;}
+.ind-dot{width:6px;height:6px;border-radius:50%;}
 
 /* SECTION */
-.section{padding:80px 40px;position:relative;z-index:1;max-width:1200px;margin:0 auto;}
+.section{padding:100px 40px;position:relative;z-index:1;max-width:1200px;margin:0 auto;}
 .section-label{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
 .section-label::before{content:'//';opacity:0.4;}
 .section-title{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-1.5px;margin-bottom:14px;line-height:1.05;}
 .section-sub{font-size:15px;color:var(--muted2);max-width:560px;line-height:1.7;}
 
 /* FEATURE CARDS */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px;}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px;}
 .feat-card{padding:32px;background:var(--bg);transition:all 0.3s;position:relative;overflow:hidden;}
 .feat-card:hover{background:var(--bg2);}
 .feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--lime);transform:scaleX(0);transition:transform 0.3s;transform-origin:left;}
@@ -91,47 +117,31 @@ nav{position:fixed;top:36px;left:0;right:0;z-index:1000;height:64px;display:flex
 .feat-title{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:-0.3px;}
 .feat-desc{font-size:13px;color:var(--muted2);line-height:1.7;}
 
-/* DISTRICT TABLE */
-.dist-table-wrap{border:1px solid var(--border);background:var(--bg2);margin-top:48px;overflow:hidden;}
-.dist-table-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
-.dist-table-head h3{font-size:15px;font-weight:700;}
-.dist-table-head a{font-family:var(--mono);font-size:11px;color:var(--lime);text-decoration:none;letter-spacing:1px;}
-table{width:100%;border-collapse:collapse;}
-th{font-family:var(--mono);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:10px 16px;text-align:left;border-bottom:1px solid var(--border);}
-td{padding:11px 16px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px;}
-tr:last-child td{border-bottom:none;}
-tr:hover td{background:rgba(255,255,255,0.02);}
-
-/* MINI BAR */
-.mbar-track{width:60px;height:4px;background:rgba(255,255,255,0.06);display:inline-block;vertical-align:middle;margin-right:4px;}
-.mbar-fill{height:100%;}
-
-/* STEPS */
-.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px;}
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px;}
 .step-card{padding:28px 24px;background:var(--bg);position:relative;}
-.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--lime);opacity:0;transition:opacity 0.2s;}
+.step-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--lime);opacity:0;}
 .step-card:hover::before{opacity:1;}
 .step-num{font-family:var(--mono);font-size:36px;font-weight:700;color:var(--lime);opacity:0.2;line-height:1;margin-bottom:14px;}
 .step-title{font-size:15px;font-weight:700;margin-bottom:8px;}
 .step-desc{font-size:12px;color:var(--muted2);line-height:1.7;}
 
 /* IMPACT */
-.impact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px;}
+.impact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:60px;}
 .imp-card{padding:28px;background:var(--bg);text-align:center;}
 .imp-val{font-family:var(--mono);font-size:32px;font-weight:700;line-height:1;margin-bottom:8px;}
 .imp-lbl{font-size:11px;color:var(--muted2);letter-spacing:0.5px;text-transform:uppercase;}
 
 /* CTA */
-.cta-section{padding:80px 40px;text-align:center;position:relative;z-index:1;}
-.cta-box-wrap{max-width:700px;margin:0 auto;position:relative;}
-.cta-box-wrap::before,.cta-box-wrap::after{content:'';position:absolute;width:24px;height:24px;border-color:var(--lime);border-style:solid;z-index:2;}
-.cta-box-wrap::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
-.cta-box-wrap::after{top:-1px;right:-1px;border-width:2px 2px 0 0;}
-.cta-box-wrap-b{position:relative;}
-.cta-box-wrap-b::before,.cta-box-wrap-b::after{content:'';position:absolute;width:24px;height:24px;border-color:var(--lime);border-style:solid;z-index:2;}
-.cta-box-wrap-b::before{bottom:-1px;left:-1px;border-width:0 0 2px 2px;}
-.cta-box-wrap-b::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
-.cta-box{padding:64px;border:1px solid var(--border2);background:var(--bg2);}
+.cta-section{padding:100px 40px;text-align:center;position:relative;z-index:1;}
+.cta-box{max-width:700px;margin:0 auto;padding:64px;border:1px solid var(--border2);position:relative;background:var(--bg2);}
+.cta-box::before,.cta-box::after{content:'';position:absolute;width:24px;height:24px;border-color:var(--lime);border-style:solid;}
+.cta-box::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+.cta-box::after{top:-1px;right:-1px;border-width:2px 2px 0 0;}
+.cta-box-b{position:relative;}
+.cta-box-b::before,.cta-box-b::after{content:'';position:absolute;width:24px;height:24px;border-color:var(--lime);border-style:solid;}
+.cta-box-b::before{bottom:-1px;left:-1px;border-width:0 0 2px 2px;}
+.cta-box-b::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
 .cta-title{font-size:42px;font-weight:800;letter-spacing:-1.5px;margin-bottom:14px;}
 .cta-sub{font-size:16px;color:var(--muted2);margin-bottom:36px;line-height:1.7;}
 
@@ -146,30 +156,26 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
 .footer-link{display:block;font-size:13px;color:var(--muted2);text-decoration:none;margin-bottom:10px;transition:color 0.2s;}
 .footer-link:hover{color:var(--lime);}
 .footer-bottom{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);}
-.footer-copy{font-family:var(--mono);font-size:11px;color:var(--muted);}
+.footer-copy{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.5px;}
 </style>
 </head>
 <body>
 
-<div id="cursor-dot"></div>
-<div id="cursor-ring"></div>
-<canvas id="particle-canvas"></canvas>
-
 <!-- TICKER -->
-<div class="ticker"><div class="ticker-inner">
-  <span class="ticker-item"><span class="ticker-dot"></span>CONNECT THE DOTS — IIT PATNA CHALLENGE</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>BIJAPUR SCORE: 20 — CRITICAL</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>SHEOHAR SCORE: 21 — CRITICAL</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>4 INFRASTRUCTURE LAYERS INTEGRATED</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>ML-POWERED 6-MONTH RISK PREDICTION</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>REAL DATA FROM DATA.GOV.IN · PMGSY · TRAI</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>CONNECT THE DOTS — IIT PATNA CHALLENGE</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>BIJAPUR SCORE: 20 — CRITICAL</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>SHEOHAR SCORE: 21 — CRITICAL</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>4 INFRASTRUCTURE LAYERS INTEGRATED</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>ML-POWERED 6-MONTH RISK PREDICTION</span>
-  <span class="ticker-item"><span class="ticker-dot"></span>REAL DATA FROM DATA.GOV.IN · PMGSY · TRAI</span>
-</div></div>
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="ticker-dot"></span>CONNECT THE DOTS — IIT PATNA CHALLENGE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>9 CRITICAL DISTRICTS IDENTIFIED</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>4 INFRASTRUCTURE LAYERS INTEGRATED</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>ML-POWERED 6-MONTH RISK PREDICTION</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>REAL DATA FROM DATA.GOV.IN</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>CONNECT THE DOTS — IIT PATNA CHALLENGE</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>9 CRITICAL DISTRICTS IDENTIFIED</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>4 INFRASTRUCTURE LAYERS INTEGRATED</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>ML-POWERED 6-MONTH RISK PREDICTION</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>REAL DATA FROM DATA.GOV.IN</span>
+  </div>
+</div>
 
 <!-- NAV -->
 <nav>
@@ -185,7 +191,7 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
     <a href="about.html" class="nav-link">About</a>
     <a href="contact.html" class="nav-link">Contact</a>
   </div>
-  <div class="nav-actions" id="navActions">
+  <div class="nav-actions">
     <a href="login.html" class="btn-outline">Log In</a>
     <a href="signup.html" class="btn-fill">Get Started →</a>
   </div>
@@ -193,37 +199,38 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
 
 <!-- HERO -->
 <section class="hero">
-  <canvas id="hero-canvas"></canvas>
-  <div class="hero-inner">
-    <div class="hero-tag"><div class="hero-tag-dot"></div>IIT PATNA · CONNECT THE DOTS · 2025</div>
-    <h1 class="hero-title">
-      <span class="t1">India's Rural</span>
-      <span class="t2">InfraLens</span>
-      <span class="t3">Intelligence Platform</span>
-    </h1>
-    <p class="hero-sub">
-      <b>₹10 lakh crore</b> spent yearly on infrastructure. Yet <b>30% of districts</b> remain critically underserved. We connect Road, Power, Water and Telecom data — all 4 dots — in one platform.
-    </p>
-    <div class="hero-cta">
-      <a href="dashboard.html" class="btn-hero-primary">🗺 Explore Map</a>
-      <a href="predict.html" class="btn-hero-ghost">🤖 Try AI Predict</a>
+  <div class="hero-tag"><div class="hero-tag-dot"></div>IIT PATNA · CONNECT THE DOTS · 2025</div>
+  <h1 class="hero-title">
+    <span class="t1">India's Rural</span>
+    <span class="t2">InfraLens</span>
+    <span class="t3">Intelligence Platform</span>
+  </h1>
+  <p class="hero-sub">
+    <b>₹10 lakh crore</b> spent yearly on infrastructure. Yet <b>30% of districts</b> remain critically underserved. We connect Road, Power, Water and Telecom data — all 4 dots — in one platform.
+  </p>
+  <div class="hero-cta">
+    <a href="dashboard.html" class="btn-hero-primary">🗺 Explore Map</a>
+    <a href="predict.html" class="btn-hero-ghost">🤖 Try AI Predict</a>
+  </div>
+  <div class="bracket-box bracket-box-b" style="padding:4px">
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-stat-val" style="color:var(--red)">9</div><div class="h-stat-lbl">Critical Districts</div></div>
+      <div class="h-stat"><div class="h-stat-val" style="color:var(--amber)">1</div><div class="h-stat-lbl">Moderate</div></div>
+      <div class="h-stat"><div class="h-stat-val" style="color:var(--lime)">4</div><div class="h-stat-lbl">Layers Tracked</div></div>
+      <div class="h-stat"><div class="h-stat-val" style="color:var(--cyan)">₹2,840Cr</div><div class="h-stat-lbl">Est. Need</div></div>
     </div>
-    <div class="hero-stats" id="heroStats">
-      <div class="h-stat"><div class="h-stat-val" style="color:var(--red)" id="critCount">—</div><div class="h-stat-lbl">Critical Districts</div></div>
-      <div class="h-stat"><div class="h-stat-val" style="color:var(--amber)" id="modCount">—</div><div class="h-stat-lbl">Moderate</div></div>
-      <div class="h-stat"><div class="h-stat-val" style="color:var(--lime)" id="distTotal">—</div><div class="h-stat-lbl">Districts Tracked</div></div>
-      <div class="h-stat"><div class="h-stat-val" style="color:var(--cyan)" id="investTotal">—</div><div class="h-stat-lbl">Est. Gap Funding</div></div>
-    </div>
+  </div>
+  <div class="indicators" style="margin-top:20px">
+    <div class="indicator"><div class="ind-dot" style="background:var(--lime);box-shadow:0 0 6px var(--lime)"></div>LIVE API</div>
+    <div class="indicator"><div class="ind-dot" style="background:var(--blue)"></div>data.gov.in</div>
+    <div class="indicator"><div class="ind-dot" style="background:var(--amber)"></div>PMGSY</div>
+    <div class="indicator"><div class="ind-dot" style="background:var(--green)"></div>Jal Jeevan</div>
+    <div class="indicator"><div class="ind-dot" style="background:var(--purple)"></div>TRAI</div>
   </div>
 </section>
 
-<!-- LIVE DISTRICT STRIP -->
-<div class="live-strip">
-  <div class="live-strip-inner" id="liveStrip"></div>
-</div>
-
 <!-- FEATURES -->
-<div class="section">
+<div style="max-width:1200px;margin:0 auto;padding:0 40px;">
   <div class="section-label">What We Do</div>
   <h2 class="section-title">Connect All 4<br/>Infrastructure Dots</h2>
   <p class="section-sub">The first platform to integrate Road, Power, Water and Telecom data for every rural district in India — in one view.</p>
@@ -237,25 +244,8 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
   </div>
 </div>
 
-<!-- CRITICAL DISTRICTS TABLE -->
-<div class="section" style="padding-top:0;">
-  <div class="section-label">Live Data</div>
-  <h2 class="section-title">Most Critical Districts</h2>
-  <p class="section-sub">Real infrastructure data from data.gov.in — sorted by composite gap score.</p>
-  <div class="dist-table-wrap">
-    <div class="dist-table-head">
-      <h3>// Top 10 Critical Districts</h3>
-      <a href="dashboard.html">View All on Map →</a>
-    </div>
-    <table>
-      <thead><tr><th>District</th><th>State</th><th>🛣 Road</th><th>⚡ Power</th><th>💧 Water</th><th>📶 Telecom</th><th>Score</th><th>Risk</th></tr></thead>
-      <tbody id="critTable"></tbody>
-    </table>
-  </div>
-</div>
-
 <!-- HOW IT WORKS -->
-<div class="section" style="padding-top:0;">
+<div style="max-width:1200px;margin:80px auto 0;padding:0 40px;">
   <div class="section-label">Process</div>
   <h2 class="section-title">How InfraLens Works</h2>
   <p class="section-sub">From raw government data to actionable investment decisions in seconds.</p>
@@ -268,13 +258,13 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
 </div>
 
 <!-- IMPACT -->
-<div class="section" style="padding-top:0;">
+<div style="max-width:1200px;margin:80px auto 0;padding:0 40px;">
   <div class="section-label">Impact</div>
   <h2 class="section-title">The Cost of Disconnection</h2>
   <p class="section-sub">The cost of not connecting the dots is measured in lives and lost potential.</p>
   <div class="impact-row">
     <div class="imp-card"><div class="imp-val" style="color:var(--red)">₹45,000Cr</div><div class="imp-lbl">Suboptimal investment in 2023 due to siloed data</div></div>
-    <div class="imp-card"><div class="imp-val" id="impPop" style="color:var(--amber)">—</div><div class="imp-lbl">People in critical districts without basic connectivity</div></div>
+    <div class="imp-card"><div class="imp-val" style="color:var(--amber)">1.2 Cr</div><div class="imp-lbl">People in critical districts without basic connectivity</div></div>
     <div class="imp-card"><div class="imp-val" style="color:var(--lime)">773</div><div class="imp-lbl">Districts InfraLens can scale to cover across India</div></div>
     <div class="imp-card"><div class="imp-val" style="color:var(--cyan)">40%</div><div class="imp-lbl">Better ROI when all 4 layers are co-invested</div></div>
   </div>
@@ -282,7 +272,7 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
 
 <!-- CTA -->
 <section class="cta-section">
-  <div class="cta-box-wrap-b"><div class="cta-box-wrap">
+  <div class="cta-box-b">
     <div class="cta-box">
       <div style="font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--lime);margin-bottom:16px;text-transform:uppercase;">// Take Action</div>
       <h2 class="cta-title">Ready to Connect<br/>the Dots?</h2>
@@ -292,7 +282,7 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
         <a href="analytics.html" class="btn-hero-ghost">📊 View Analytics</a>
       </div>
     </div>
-  </div></div>
+  </div>
 </section>
 
 <!-- FOOTER -->
@@ -311,242 +301,217 @@ footer{border-top:1px solid var(--border);padding:60px 40px 40px;position:relati
     <span class="footer-copy">BUILT FOR INDIA'S RURAL FUTURE</span>
   </div>
 </footer>
+<!-- CURSOR GLOW EFFECT -->
+<div id="cursor-glow"></div>
+<div id="cursor-dot"></div>
+<canvas id="particle-canvas"></canvas>
+
+<style>
+* { cursor: none !important; }
+
+#cursor-dot {
+  width: 8px; height: 8px;
+  background: #b3f73f;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  box-shadow: 0 0 10px #b3f73f, 0 0 20px #b3f73f;
+}
+
+#cursor-glow {
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle,
+    rgba(179,247,63,0.08) 0%,
+    rgba(179,247,63,0.04) 30%,
+    transparent 70%);
+  transition: transform 0.08s linear;
+}
+
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 9997;
+}
+</style>
 
 <script>
-// ── SCORING ───────────────────────────────────────────────
-function calcScore(d){return Math.round(d.road*0.30+d.power*0.25+d.water*0.25+d.telecom*0.20);}
-function sevColor(s){return s<40?'#ff4560':s<70?'#ffb340':'#00e5a0';}
-function sevLabel(s){return s<40?'CRITICAL':s<70?'MODERATE':'GOOD';}
-function calcRisk(s){return Math.min(95,Math.round((100-s)*0.65));}
-function calcInvest(d){return Math.round(['road','power','water','telecom'].reduce((s,k)=>s+Math.max(0,70-d[k])*50,0));}
+// ── CURSOR ───────────────────────────────────────
+const dot   = document.getElementById('cursor-dot');
+const glow  = document.getElementById('cursor-glow');
+const canvas = document.getElementById('particle-canvas');
+const ctx   = canvas.getContext('2d');
 
-// ── COMPUTE ALL DISTRICTS ─────────────────────────────────
-const districts = INDIA_DISTRICTS.map(d=>({...d,score:calcScore(d),severity:sevLabel(calcScore(d)).toLowerCase()}));
-districts.sort((a,b)=>a.score-b.score);
-
-const critical = districts.filter(d=>d.score<40);
-const moderate = districts.filter(d=>d.score>=40&&d.score<70);
-const totalInvest = Math.round(districts.reduce((s,d)=>s+calcInvest(d),0)/100);
-const totalPop = critical.reduce((s,d)=>s+(d.pop||500000),0);
-
-// ── HERO STATS ────────────────────────────────────────────
-document.getElementById('critCount').textContent = critical.length;
-document.getElementById('modCount').textContent = moderate.length;
-document.getElementById('distTotal').textContent = districts.length;
-document.getElementById('investTotal').textContent = '₹'+totalInvest+'Cr';
-document.getElementById('impPop').textContent = (totalPop/1e7).toFixed(1)+'Cr';
-
-// ── LIVE STRIP ────────────────────────────────────────────
-const strip = document.getElementById('liveStrip');
-const stripHTML = [...districts.slice(0,20),...districts.slice(0,20)].map(d=>{
-  const c=sevColor(d.score);
-  return `<div class="dist-chip">
-    <div class="dist-chip-score" style="color:${c}">${d.score}</div>
-    <div><div class="dist-chip-name">${d.name}</div><div class="dist-chip-state">${d.state.toUpperCase()}</div></div>
-  </div>`;
-}).join('');
-strip.innerHTML = stripHTML;
-
-// ── CRITICAL TABLE ────────────────────────────────────────
-const tbody = document.getElementById('critTable');
-districts.slice(0,10).forEach(d=>{
-  const c=sevColor(d.score);
-  const risk=calcRisk(d.score);
-  const rc=risk>65?'#ff4560':risk>40?'#ffb340':'#00e5a0';
-  tbody.innerHTML+=`<tr onclick="window.location.href='dashboard.html'" style="cursor:pointer">
-    <td style="font-weight:700">${d.name}</td>
-    <td style="color:var(--muted2);font-family:var(--mono);font-size:12px">${d.state}</td>
-    <td>
-      <div style="display:flex;align-items:center;gap:6px">
-        <div class="mbar-track"><div class="mbar-fill" style="width:${d.road}%;background:#3d7eff;height:4px"></div></div>
-        <span style="color:#3d7eff;font-family:var(--mono);font-size:12px">${d.road}%</span>
-      </div>
-    </td>
-    <td>
-      <div style="display:flex;align-items:center;gap:6px">
-        <div class="mbar-track"><div class="mbar-fill" style="width:${d.power}%;background:#ffb340;height:4px"></div></div>
-        <span style="color:#ffb340;font-family:var(--mono);font-size:12px">${d.power}%</span>
-      </div>
-    </td>
-    <td>
-      <div style="display:flex;align-items:center;gap:6px">
-        <div class="mbar-track"><div class="mbar-fill" style="width:${d.water}%;background:#00e5a0;height:4px"></div></div>
-        <span style="color:#00e5a0;font-family:var(--mono);font-size:12px">${d.water}%</span>
-      </div>
-    </td>
-    <td>
-      <div style="display:flex;align-items:center;gap:6px">
-        <div class="mbar-track"><div class="mbar-fill" style="width:${d.telecom}%;background:#a855f7;height:4px"></div></div>
-        <span style="color:#a855f7;font-family:var(--mono);font-size:12px">${d.telecom}%</span>
-      </div>
-    </td>
-    <td><span style="font-family:var(--mono);font-weight:700;font-size:15px;color:${c}">${d.score}</span></td>
-    <td><span style="font-family:var(--mono);font-size:12px;color:${rc};background:${rc}18;padding:2px 8px">${risk}%</span></td>
-  </tr>`;
+canvas.width  = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize', () => {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
 });
 
-// ── 3D HERO CANVAS ────────────────────────────────────────
-const hc = document.getElementById('hero-canvas');
-const hctx = hc.getContext('2d');
-let hW,hH,hMouse={x:0,y:0},hTarget={x:0,y:0};
-function resizeHero(){hW=hc.width=hc.offsetWidth;hH=hc.height=hc.offsetHeight;}
-resizeHero();
-window.addEventListener('resize',resizeHero);
+let mouseX = 0, mouseY = 0;
+let glowX  = 0, glowY  = 0;
+let particles = [];
 
-const COLS=20,ROWS=12;
-const nodes=[];
-for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
-  nodes.push({bx:(c/(COLS-1))*100,by:(r/(ROWS-1))*100,x:0,y:0,z:Math.random()*80-40,
-    r:1+Math.random()*2.5,pulse:Math.random()*Math.PI*2,ps:0.02+Math.random()*0.03,
-    color:Math.random()<0.07?'#b3f73f':Math.random()<0.1?'#3d7eff':Math.random()<0.05?'#ff4560':'#1c2240',
-    special:Math.random()<0.07});
-}
-const sats=[
-  {a:0,sp:0.007,rx:0.28,ry:0.12,cx:0.5,cy:0.45,color:'#b3f73f',r:3,trail:[]},
-  {a:Math.PI,sp:0.005,rx:0.35,ry:0.15,cx:0.5,cy:0.5,color:'#3d7eff',r:2.5,trail:[]},
-  {a:Math.PI/2,sp:0.009,rx:0.2,ry:0.09,cx:0.5,cy:0.5,color:'#00cfff',r:2,trail:[]},
-];
-const pings=[];
-setInterval(()=>{
-  const n=nodes[Math.floor(Math.random()*nodes.length)];
-  pings.push({x:n.x,y:n.y,r:0,maxR:50,alpha:0.7,color:['#b3f73f','#3d7eff','#ff4560'][Math.floor(Math.random()*3)]});
-},800);
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  dot.style.left = mouseX + 'px';
+  dot.style.top  = mouseY + 'px';
 
-document.querySelector('.hero').addEventListener('mousemove',e=>{
-  const r=hc.getBoundingClientRect();
-  hTarget.x=(e.clientX-r.left)/hW;
-  hTarget.y=(e.clientY-r.top)/hH;
-});
-
-function drawHero(){
-  hMouse.x+=(hTarget.x-hMouse.x)*0.05;
-  hMouse.y+=(hTarget.y-hMouse.y)*0.05;
-  hctx.clearRect(0,0,hW,hH);
-  const mx=(hMouse.x-0.5)*2,my=(hMouse.y-0.5)*2;
-
-  // glow
-  const g=hctx.createRadialGradient(hMouse.x*hW,hMouse.y*hH,0,hMouse.x*hW,hMouse.y*hH,hW*0.4);
-  g.addColorStop(0,'rgba(179,247,63,0.05)');g.addColorStop(1,'transparent');
-  hctx.fillStyle=g;hctx.fillRect(0,0,hW,hH);
-
-  nodes.forEach(n=>{
-    n.pulse+=n.ps;
-    const depth=(n.z+40)/80;
-    const px=mx*depth*30,py=my*depth*22;
-    n.x=(n.bx/100)*hW+px;n.y=(n.by/100)*hH+py;
-    const dx=n.x-hMouse.x*hW,dy=n.y-hMouse.y*hH;
-    const dist=Math.sqrt(dx*dx+dy*dy);
-    if(dist<100){const f=(100-dist)/100*5;n.x+=dx/dist*f;n.y+=dy/dist*f;}
-  });
-
-  // edges
-  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
-    const i=r*COLS+c,n=nodes[i];
-    const dx=n.x-hMouse.x*hW,dy=n.y-hMouse.y*hH;
-    const prox=1-Math.min(1,Math.sqrt(dx*dx+dy*dy)/250);
-    hctx.strokeStyle=`rgba(40,60,110,${0.25+prox*0.45})`;hctx.lineWidth=0.4;
-    if(c<COLS-1){hctx.beginPath();hctx.moveTo(n.x,n.y);hctx.lineTo(nodes[i+1].x,nodes[i+1].y);hctx.stroke();}
-    if(r<ROWS-1){hctx.beginPath();hctx.moveTo(n.x,n.y);hctx.lineTo(nodes[i+COLS].x,nodes[i+COLS].y);hctx.stroke();}
-  }
-
-  // nodes
-  nodes.forEach(n=>{
-    const depth=(n.z+40)/80,scale=0.5+depth*0.9;
-    const dx=n.x-hMouse.x*hW,dy=n.y-hMouse.y*hH;
-    const dist=Math.sqrt(dx*dx+dy*dy);
-    const hover=Math.max(0,1-dist/90);
-    const pulse=Math.sin(n.pulse)*0.3+0.7;
-    const radius=n.r*scale*(1+hover*2)*(n.special?pulse:1);
-    hctx.beginPath();hctx.arc(n.x,n.y,radius,0,Math.PI*2);
-    hctx.fillStyle=hover>0.3&&n.color==='#1c2240'?`rgba(179,247,63,${hover*0.7})`:
-      n.color==='#1c2240'?`rgba(40,60,120,${0.3+depth*0.5})`:n.color;
-    hctx.fill();
-    if(n.special&&hover>0.2){
-      hctx.beginPath();hctx.arc(n.x,n.y,radius+3+hover*8,0,Math.PI*2);
-      hctx.strokeStyle=`${n.color}44`;hctx.lineWidth=0.5;hctx.stroke();
-    }
-  });
-
-  // sats
-  sats.forEach(s=>{
-    s.a+=s.sp;
-    const cx=s.cx*hW+mx*12,cy=s.cy*hH+my*8;
-    const sx=cx+Math.cos(s.a)*s.rx*hW,sy=cy+Math.sin(s.a)*s.ry*hH*0.7;
-    s.trail.push({x:sx,y:sy});if(s.trail.length>30)s.trail.shift();
-    s.trail.forEach((pt,i)=>{
-      const al=(i/s.trail.length)*0.5;
-      hctx.beginPath();hctx.arc(pt.x,pt.y,s.r*(i/s.trail.length)*0.6,0,Math.PI*2);
-      hctx.fillStyle=s.color+Math.floor(al*255).toString(16).padStart(2,'0');hctx.fill();
+  // Spawn particle on move
+  if (Math.random() < 0.4) {
+    particles.push({
+      x: mouseX,
+      y: mouseY,
+      vx: (Math.random() - 0.5) * 1.5,
+      vy: (Math.random() - 0.5) * 1.5,
+      life: 1.0,
+      size: Math.random() * 3 + 1,
+      color: Math.random() > 0.5 ? '179,247,63' : '61,126,255'
     });
-    hctx.beginPath();hctx.arc(sx,sy,s.r,0,Math.PI*2);hctx.fillStyle=s.color;hctx.fill();
-    hctx.beginPath();hctx.arc(sx,sy,s.r+5,0,Math.PI*2);
-    hctx.strokeStyle=s.color+'55';hctx.lineWidth=0.8;hctx.stroke();
+  }
+});
+
+// Smooth glow follow
+function animateGlow() {
+  glowX += (mouseX - glowX) * 0.06;
+  glowY += (mouseY - glowY) * 0.06;
+  glow.style.left = glowX + 'px';
+  glow.style.top  = glowY + 'px';
+
+  // Draw particles
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => {
+    p.x  += p.vx;
+    p.y  += p.vy;
+    p.life -= 0.025;
+    p.vx *= 0.98;
+    p.vy *= 0.98;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${p.color},${p.life * 0.6})`;
+    ctx.fill();
   });
 
-  // pings
-  for(let i=pings.length-1;i>=0;i--){
-    const p=pings[i];p.r+=1.4;p.alpha-=0.015;
-    if(p.alpha<=0){pings.splice(i,1);continue;}
-    hctx.beginPath();hctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    hctx.strokeStyle=p.color+Math.floor(p.alpha*255).toString(16).padStart(2,'0');
-    hctx.lineWidth=0.7;hctx.stroke();
-  }
-
-  // crosshair
-  hctx.strokeStyle='rgba(179,247,63,0.07)';hctx.lineWidth=0.5;hctx.setLineDash([4,8]);
-  hctx.beginPath();hctx.moveTo(hMouse.x*hW,0);hctx.lineTo(hMouse.x*hW,hH);hctx.stroke();
-  hctx.beginPath();hctx.moveTo(0,hMouse.y*hH);hctx.lineTo(hW,hMouse.y*hH);hctx.stroke();
-  hctx.setLineDash([]);
-  requestAnimationFrame(drawHero);
+  requestAnimationFrame(animateGlow);
 }
-hTarget.x=hMouse.x=0.5;hTarget.y=hMouse.y=0.5;
-drawHero();
+animateGlow();
 
-// ── CURSOR ────────────────────────────────────────────────
-const dot=document.getElementById('cursor-dot');
-const ring=document.getElementById('cursor-ring');
-const canvas=document.getElementById('particle-canvas');
-const ctx=canvas.getContext('2d');
-canvas.width=window.innerWidth;canvas.height=window.innerHeight;
-window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
-let mx=0,my=0,gx=0,gy=0,parts=[];
-document.addEventListener('mousemove',e=>{
-  mx=e.clientX;my=e.clientY;
-  dot.style.left=mx+'px';dot.style.top=my+'px';
-  setTimeout(()=>{ring.style.left=mx+'px';ring.style.top=my+'px';},60);
-  if(Math.random()<0.35)parts.push({x:mx,y:my,vx:(Math.random()-0.5)*1.5,vy:(Math.random()-0.5)*1.5,life:1,size:Math.random()*3+1,color:Math.random()>0.5?'179,247,63':'61,126,255'});
+// Click burst effect
+document.addEventListener('click', e => {
+  for (let i = 0; i < 20; i++) {
+    const angle = (Math.PI * 2 / 20) * i;
+    const speed = Math.random() * 4 + 2;
+    particles.push({
+      x: e.clientX,
+      y: e.clientY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1.0,
+      size: Math.random() * 4 + 2,
+      color: i % 2 === 0 ? '179,247,63' : '0,207,255'
+    });
+  }
 });
-document.querySelectorAll('a,button').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{dot.style.transform='translate(-50%,-50%) scale(2.5)';dot.style.background='#00cfff';dot.style.boxShadow='0 0 15px #00cfff,0 0 30px #00cfff';ring.style.width='50px';ring.style.height='50px';});
-  el.addEventListener('mouseleave',()=>{dot.style.transform='translate(-50%,-50%) scale(1)';dot.style.background='#b3f73f';dot.style.boxShadow='0 0 10px #b3f73f,0 0 20px #b3f73f';ring.style.width='32px';ring.style.height='32px';});
-});
-document.addEventListener('click',e=>{
-  for(let i=0;i<18;i++){const angle=(Math.PI*2/18)*i,speed=Math.random()*4+2;parts.push({x:e.clientX,y:e.clientY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1,size:Math.random()*4+2,color:i%2===0?'179,247,63':'0,207,255'});}
-});
-(function animParts(){
-  gx+=(mx-gx)*0.06;gy+=(my-gy)*0.06;
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  parts=parts.filter(p=>p.life>0);
-  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=0.025;p.vx*=0.98;p.vy*=0.98;
-    ctx.beginPath();ctx.arc(p.x,p.y,p.size*p.life,0,Math.PI*2);
-    ctx.fillStyle=`rgba(${p.color},${p.life*0.6})`;ctx.fill();});
-  requestAnimationFrame(animParts);
-})();
 
-// ── USER NAV ──────────────────────────────────────────────
-function loadUser(){
-  const user=JSON.parse(localStorage.getItem('user')||'null');
-  const nav=document.getElementById('navActions');
-  if(!nav||!user)return;
-  nav.innerHTML=`
-    <div onclick="window.location.href='profile.html'" style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 14px;border:1px solid rgba(179,247,63,0.2);border-radius:8px;background:rgba(179,247,63,0.05);">
-      ${user.picture?`<img src="${user.picture}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;"/>`:
-      `<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b3f73f,#3d7eff);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#07080f;">${user.avatar}</div>`}
+// Hover effect on links/buttons
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    dot.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    dot.style.background = '#00cfff';
+    dot.style.boxShadow = '0 0 15px #00cfff, 0 0 30px #00cfff';
+  });
+  el.addEventListener('mouseleave', () => {
+    dot.style.transform = 'translate(-50%,-50%) scale(1)';
+    dot.style.background = '#b3f73f';
+    dot.style.boxShadow = '0 0 10px #b3f73f, 0 0 20px #b3f73f';
+  });
+});
+// Show user in navbar
+function loadUser() {
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+  const navActions = document.querySelector('.nav-actions');
+  if (!navActions) return;
+
+  if (user) {
+    navActions.innerHTML = `
+      <div onclick="window.location.href='profile.html'" style="
+        display:flex;align-items:center;gap:10px;
+        cursor:pointer;padding:6px 14px;
+        border:1px solid rgba(179,247,63,0.2);
+        border-radius:8px;
+        background:rgba(179,247,63,0.05);
+        transition:all 0.2s;
+      ">
+        <div style="
+          width:30px;height:30px;border-radius:50%;
+          background:linear-gradient(135deg,#b3f73f,#3d7eff);
+          display:flex;align-items:center;justify-content:center;
+          font-size:13px;font-weight:700;color:#07080f;
+        ">${user.avatar}</div>
+        <span style="font-size:13px;font-weight:600;color:#b3f73f">${user.name}</span>
+      </div>
+      <button onclick="logout()" style="
+        padding:8px 16px;border-radius:8px;font-size:12px;
+        font-weight:600;color:#ff4560;
+        border:1px solid rgba(255,69,96,0.2);
+        background:rgba(255,69,96,0.05);
+        cursor:pointer;font-family:'Space Grotesk',sans-serif;
+      ">Logout</button>
+    `;
+  }
+}
+
+function logout() {
+  localStorage.removeItem('user');
+  window.location.href = 'index.html';
+}
+
+loadUser();
+</script>
+<script>
+function loadUser() {
+  const user = JSON.parse(localStorage.getItem('user') || 'null');
+  const navActions = document.querySelector('.nav-actions');
+  if (!navActions || !user) return;
+  navActions.innerHTML = `
+    <div onclick="window.location.href='profile.html'" style="
+      display:flex;align-items:center;gap:10px;cursor:pointer;
+      padding:6px 14px;border:1px solid rgba(179,247,63,0.2);
+      border-radius:8px;background:rgba(179,247,63,0.05);">
+      ${user.picture ?
+        `<img src="${user.picture}" style="width:30px;height:30px;border-radius:50%;object-fit:cover;"/>` :
+        `<div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#b3f73f,#3d7eff);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#07080f;">${user.avatar}</div>`
+      }
       <span style="font-size:13px;font-weight:600;color:#b3f73f">${user.name}</span>
     </div>
-    <button onclick="logout()" style="padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;color:#ff4560;border:1px solid rgba(255,69,96,0.2);background:rgba(255,69,96,0.05);cursor:pointer;font-family:'Space Grotesk',sans-serif;">Logout</button>`;
+    <button onclick="logout()" style="
+      padding:8px 16px;border-radius:8px;font-size:12px;
+      font-weight:600;color:#ff4560;
+      border:1px solid rgba(255,69,96,0.2);
+      background:rgba(255,69,96,0.05);
+      cursor:pointer;font-family:'Space Grotesk',sans-serif;">
+      Logout
+    </button>
+  `;
 }
-function logout(){localStorage.removeItem('user');window.location.href='index.html';}
+
+function logout() {
+  localStorage.removeItem('user');
+  window.location.href = 'index.html';
+}
+
 loadUser();
 </script>
 </body>
