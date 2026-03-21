@@ -1,4 +1,20 @@
 {
-  "cleanUrls": true,
-  "trailingSlash": false
+  "rewrites": [
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/analytics", "destination": "/analytics.html" },
+    { "source": "/predict", "destination": "/predict.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/signup", "destination": "/signup.html" },
+    { "source": "/profile", "destination": "/profile.html" },
+    { "source": "/dashboard.html", "destination": "/dashboard.html" },
+    { "source": "/analytics.html", "destination": "/analytics.html" },
+    { "source": "/predict.html", "destination": "/predict.html" },
+    { "source": "/about.html", "destination": "/about.html" },
+    { "source": "/contact.html", "destination": "/contact.html" },
+    { "source": "/login.html", "destination": "/login.html" },
+    { "source": "/signup.html", "destination": "/signup.html" },
+    { "source": "/profile.html", "destination": "/profile.html" }
+  ]
 }
