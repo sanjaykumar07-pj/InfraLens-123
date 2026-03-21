@@ -238,7 +238,10 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 // ── LOAD DISTRICTS FROM API ───────────────────────────────
 async function loadDistricts() {
   try {
-    const res = await fetch(API + '/districts');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3000);
+    const res = await fetch(API + '/districts', { signal: controller.signal });
+    clearTimeout(timeout);
     allDistricts = await res.json();
   } catch(e) {
     allDistricts = INDIA_DISTRICTS.map(d => ({
